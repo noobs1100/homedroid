@@ -1,0 +1,29 @@
+{
+	admin off
+	storage file_system /data/adb/homedroid-caddy/data
+	auto_https disable_redirects
+}
+
+*.example.com {
+	tls {
+		dns cloudflare {env.CLOUDFLARE_API_TOKEN}
+	}
+
+	@dashboard host home.example.com
+	handle @dashboard {
+		reverse_proxy 127.0.0.1:8800
+	}
+
+	@jellyfin host media.example.com
+	handle @jellyfin {
+		reverse_proxy 127.0.0.1:8096
+	}
+
+	handle {
+		respond "Not found" 404
+	}
+}
+
+http://home.example.com, http://media.example.com {
+	redir https://{host}{uri} permanent
+}

@@ -62,3 +62,5 @@ until its TTL expires.
 
 This helper runs as a separate process. Homedroid's dashboard DDNS configuration has its
 own schedule, so leave the same record out of that configuration when using this helper.
+
+For a rooted Android deployment, see the [Magisk boot example](../tools/cloudflare-android/README.md).
